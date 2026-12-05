@@ -666,7 +666,7 @@ SET NAME = REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(g.NAME,
     CHR(38) || 'lt;', '<'), CHR(38) || 'gt;', '>'), CHR(38) || 'amp;', CHR(38))
 WHERE g.EXTERNAL_APP_NAME = 'sakai.samigo'
   AND g.EXTERNALLY_MAINTAINED = 1 AND g.REMOVED = 0
-  AND g.NAME LIKE '%' || CHR(38) || '%;'
+  AND g.NAME LIKE '%' || CHR(38) || '%;%'
   AND EXISTS (SELECT 1 FROM SAM_PUBLISHEDASSESSMENT_T p
               WHERE g.EXTERNAL_ID = TO_CHAR(p.ID) AND g.NAME = p.TITLE);
 
@@ -676,7 +676,7 @@ SET NAME = REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(g.NAME,
     CHR(38) || 'lt;', '<'), CHR(38) || 'gt;', '>'), CHR(38) || 'amp;', CHR(38))
 WHERE g.EXTERNAL_APP_NAME = 'sakai.assignment.grades'
   AND g.EXTERNALLY_MAINTAINED = 1 AND g.REMOVED = 0
-  AND g.NAME LIKE '%' || CHR(38) || '%;'
+  AND g.NAME LIKE '%' || CHR(38) || '%;%'
   AND EXISTS (SELECT 1 FROM ASN_ASSIGNMENT a
               WHERE g.EXTERNAL_ID = '/assignment/a/' || a.CONTEXT || '/' || a.ASSIGNMENT_ID
                 AND g.NAME = a.TITLE);
